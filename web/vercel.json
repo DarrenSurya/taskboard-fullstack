@@ -1,0 +1,6 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "echo \"window.__API_URL__='$API_URL';\" > public/config.js && npx ng build",
+  "outputDirectory": "dist/web/browser",
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+}

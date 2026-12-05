@@ -12,7 +12,7 @@ Built as a portfolio project to show production-minded fullstack work, not just 
 | Backend | Node.js, Express, TypeScript, zod |
 | Data | PostgreSQL, Prisma (schema + migrations) |
 | Quality | Vitest + Supertest integration tests against a real PostgreSQL, GitHub Actions CI |
-| Ops | Structured JSON logs (GCP-compatible `severity`), request IDs, health check, graceful shutdown, Render + Neon deploy |
+| Ops | Structured JSON logs (GCP-compatible `severity`), request IDs, health check, graceful shutdown, Vercel + Neon deploy |
 
 ## Features
 
@@ -103,15 +103,19 @@ Starts a throwaway PostgreSQL, applies migrations, then covers auth (including g
 
 ## Deploy (free)
 
-1. Create a free PostgreSQL database on [Neon](https://neon.tech) and copy the connection string.
-2. Push this repo to GitHub, then in Render choose **New → Blueprint** and select it (`render.yaml`).
-3. Set `DATABASE_URL` (Neon), `CORS_ORIGIN` (the web URL) and, for the web service, `API_URL` (`https://<api>.onrender.com/api`).
-4. Seed the demo data once: `DATABASE_URL=<neon url> npm run seed` from `api/`.
+Both apps deploy to [Vercel](https://vercel.com) (free Hobby plan) with a [Neon](https://neon.tech) PostgreSQL database.
+
+1. Create a Neon project, then run migrations and seed once from `api/`:
+   `DATABASE_URL=<neon url> npx prisma migrate deploy && DATABASE_URL=<neon url> npx prisma db seed`
+2. Vercel project **API**: root directory `api`. Env vars: `DATABASE_URL` (Neon pooled URL), `JWT_SECRET` (long random string), `CORS_ORIGIN` (web URL). The Express app runs as one serverless function (`api/api/index.ts`).
+3. Vercel project **Web**: root directory `web`, framework preset Angular. Env var: `API_URL` (`https://<api-project>.vercel.app/api`). The build writes it into `config.js`.
+
+Notes: the auth rate limiter keeps its counters in memory, so on serverless the limit applies per instance. For strict limits use a shared store such as Redis. Migrations are run manually, not on every deploy.
 
 ## Project structure
 
 ```
 api/   Express API: src/routes, src/access.ts (authz), src/lib.ts (auth, validation, errors), prisma/, test/
 web/   Angular app: src/app/core (api, auth, models), src/app/pages
-render.yaml, .github/workflows/ci.yml
+.github/workflows/ci.yml
 ```
