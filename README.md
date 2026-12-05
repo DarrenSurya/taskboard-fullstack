@@ -2,7 +2,11 @@
 
 A fullstack task and issue tracker: projects, members, tasks with status/priority/assignee, comments, search and server-side pagination.
 
-Demo accounts after seeding: `member@demo.dev` / `password123`. See [Run locally](#run-locally) or [Deploy (free)](#deploy-free).
+**Live demo:** https://taskboard-web-one.vercel.app
+**API health check:** https://taskboard-fullstack-mgbu.vercel.app/health
+**Demo login:** `member@demo.dev` / `password123` (or `admin@demo.dev` for the admin role)
+
+The API runs on free hosting, so the first request after a quiet period can take a few seconds. See [Run locally](#run-locally) or [Deploy (free)](#deploy-free).
 
 Built as a portfolio project to show production-minded fullstack work, not just CRUD screens.
 
